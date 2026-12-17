@@ -4,6 +4,7 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
@@ -41,8 +42,13 @@ class MainActivity : ComponentActivity() {
 fun Greeting(name: String, modifier: Modifier = Modifier) {
     var isClicked by remember { mutableStateOf(false) }
     var isRed by remember { mutableStateOf(false) }
+    var isYellow by remember { mutableStateOf(false) }
 
-    Column(modifier = modifier) {
+    Column(
+        modifier = modifier
+            .fillMaxSize()
+            .background(if (isYellow) Color.Yellow else Color.Transparent)
+    ) {
         Text(
             text = if (isClicked) "Button was clicked!" else "Hello $name!",
             color = if (isRed) Color.Red else Color.Blue
@@ -52,6 +58,9 @@ fun Greeting(name: String, modifier: Modifier = Modifier) {
         }
         Button(onClick = { isRed = !isRed }) {
             Text("Change Text Color")
+        }
+        Button(onClick = { isYellow = !isYellow }) {
+            Text("Change Background")
         }
     }
 }
