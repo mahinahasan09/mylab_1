@@ -40,15 +40,18 @@ class MainActivity : ComponentActivity() {
 @Composable
 fun Greeting(name: String, modifier: Modifier = Modifier) {
     var isClicked by remember { mutableStateOf(false) }
-    val currentTextColor = if (isClicked) Color.Red else Color.Blue
+    var isRed by remember { mutableStateOf(false) }
 
     Column(modifier = modifier) {
         Text(
             text = if (isClicked) "Button was clicked!" else "Hello $name!",
-            color = currentTextColor
+            color = if (isRed) Color.Red else Color.Blue
         )
         Button(onClick = { isClicked = !isClicked }) {
-            Text("Change Color")
+            Text("Change Text")
+        }
+        Button(onClick = { isRed = !isRed }) {
+            Text("Change Text Color")
         }
     }
 }
